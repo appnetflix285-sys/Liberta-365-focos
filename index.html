@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>LIBERTA</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#050b07;color:#fff;min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{border:0;cursor:pointer;font-weight:700}
+input,select,textarea{width:100%;padding:14px;margin-top:9px;background:#07100a;border:1px solid #26382c;border-radius:12px;color:#fff;outline:0}
+textarea{resize:vertical;min-height:100px}
+input:focus,select:focus,textarea:focus{border-color:#2ecc71}
+select option{background:#07100a}
+.login{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
+.login-box{width:100%;max-width:390px;background:#101b14;border:1px solid #1d3023;border-radius:24px;padding:28px}
+.logo{text-align:center;color:#2ecc71;font-size:34px;font-weight:900;letter-spacing:3px}
+.subtitulo{text-align:center;color:#8d9a92;margin:8px 0 22px}
+.btn{width:100%;padding:14px;border-radius:12px;margin-top:10px}
+.btn-principal{background:#2ecc71;color:#07100a}
+.btn-convidado{background:#173523;color:#fff}
+.btn-secundario{background:#26382c;color:#fff}
+.mensagem-login{text-align:center;margin-top:14px;font-size:13px;line-height:1.5;color:#ff7777}
+#app{display:none;width:100%;max-width:430px;margin:auto;padding-bottom:90px}
+header{text-align:center;padding:25px 20px 10px}
+header h1{color:#2ecc71;letter-spacing:3px}
+header p{color:#8d9a92;margin-top:7px}
+.pagina{display:none;padding:18px}.pagina.ativa{display:block}
+.card{background:#101b14;border:1px solid #1d3023;border-radius:20px;padding:20px;margin-bottom:15px}
+.contador-card{text-align:center;background:radial-gradient(circle at 50% 20%,#12301d,#08100b 75%)}
+.contador-titulo{display:flex;align-items:center;justify-content:center;gap:10px}
+.btn-engrenagem{width:38px;height:38px;border-radius:50%;background:#173523;color:#fff;font-size:19px;display:flex;align-items:center;justify-content:center}
+.contador-circulo{position:relative;width:230px;height:230px;margin:20px auto;border-radius:50%;background:#07100a;border:7px solid #2ecc71;display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:0 0 35px rgba(46,204,113,.2);overflow:hidden;cursor:pointer;touch-action:manipulation;user-select:none}.contador-foto{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);border-radius:50%;object-fit:cover;margin:0;display:none;z-index:0}.contador-foto.visivel{display:block}.contador-circulo::after{content:"";position:absolute;inset:8px;border-radius:50%;background:linear-gradient(to bottom,rgba(0,0,0,.10),rgba(0,0,0,.34));z-index:1;pointer-events:none}.contador-foto-fallback,.numero-dias,.label-dias{position:relative;z-index:2;text-shadow:0 2px 10px rgba(0,0,0,.85)}.contador-foto-fallback{font-size:28px;margin-bottom:2px}
+.numero-dias{font-size:58px;font-weight:900}.label-dias{color:#2ecc71;letter-spacing:4px;font-size:12px}
+.tempo-box{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tempo-item{background:#0d1a12;border-radius:12px;padding:12px 4px}.tempo-numero{display:block;font-size:20px;font-weight:700}.tempo-label{color:#718078;font-size:11px}
+.btn-recomecar{width:100%;padding:14px;margin-top:15px;background:#173523;color:#fff;border-radius:12px}
+.jogador{display:flex;align-items:center;padding:13px;margin-top:8px;background:#0d1711;border-radius:14px;border:1px solid transparent;transition:.2s}
+.jogador:hover{border-color:#2ecc71;transform:translateY(-1px)}
+.posicao{width:45px;color:#2ecc71;font-weight:700}.avatar-ranking{width:42px;height:42px;border-radius:50%;margin-right:10px;flex-shrink:0;display:flex;justify-content:center;align-items:center;background:#173523;border:2px solid #2ecc71;overflow:hidden;font-size:20px}
+.avatar-ranking img,.avatar img,.post-avatar img,.publico-avatar img{width:100%;height:100%;object-fit:cover}
+.nome-jogador{flex:1;min-width:0}.pontos{color:#87948c;font-size:13px;text-align:right}.ranking-badge{font-size:11px;color:#b9c8bf;margin-top:3px}
+.chat{height:420px;overflow-y:auto;background:#0b140e;padding:15px;border-radius:14px;margin:15px 0 10px}.mensagem{margin-bottom:13px;line-height:1.4;word-break:break-word}.mensagem strong{color:#2ecc71}.chat-input{display:flex;gap:8px}.chat-input input{margin:0}.chat-input button{width:85px;border-radius:11px;background:#2ecc71;color:#07100a}
+.perfil-topo{text-align:center;padding:10px 0 20px}.avatar{width:80px;height:80px;border-radius:50%;margin:auto;display:flex;justify-content:center;align-items:center;background:#173523;border:3px solid #2ecc71;font-size:36px;overflow:hidden}
+.perfil-nome{margin-top:12px;font-size:22px;font-weight:700}.perfil-genero{margin-top:5px;color:#89968e}.perfil-vicio{margin-top:6px;color:#2ecc71;font-size:14px}.ranking-vicio{margin-top:3px;color:#2ecc71;font-size:12px}.publico-vicio{margin-top:7px;color:#2ecc71;font-size:14px}.separador{height:1px;background:#1d3023;margin:18px 0}
+.btn-salvar-perfil{width:100%;padding:14px;margin-top:12px;background:#2ecc71;color:#07100a;border-radius:12px}.mensagem-perfil{text-align:center;margin-top:12px;font-size:13px}.sucesso{color:#2ecc71}.erro{color:#ff7777}
+.btn-mudar-perfil{width:100%;padding:14px;margin-top:12px;background:#173523;color:#fff;border-radius:12px}.input-foto{display:none}
+.patente-box{margin-top:15px;padding:16px;border-radius:15px;background:linear-gradient(135deg,#10291a,#0b160e);border:1px solid #244a31}.patente-box .icone{font-size:30px}.patente-box h3{margin-top:6px}
+.progress{height:9px;background:#07100a;border-radius:99px;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;background:#2ecc71;border-radius:99px}.proximo{color:#8d9a92;font-size:12px;margin-top:8px}
+.patente-list{display:grid;gap:8px}.patente-item{display:flex;align-items:center;padding:12px;border-radius:13px;background:#0d1711;border:1px solid #1d3023}.patente-item.atual{border-color:#2ecc71;background:#102419}.patente-icon{width:38px;font-size:22px}.patente-info{flex:1}.patente-info b{display:block}.patente-info span{font-size:11px;color:#7e8b83}.patente-dia{font-size:12px;color:#2ecc71;font-weight:800}
+.comunidade-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.comunidade-topo h2{font-size:22px}.btn-publicar{width:48px;height:48px;border-radius:50%;background:#2ecc71;color:#07100a;font-size:25px;display:flex;align-items:center;justify-content:center}
+.filtro-comunidade{display:flex;gap:8px;overflow-x:auto;margin-bottom:15px}.filtro-comunidade button{white-space:nowrap;padding:9px 13px;border-radius:99px;background:#173523;color:#b9c8bf;border:1px solid #26382c}.filtro-comunidade button.ativo{background:#2ecc71;color:#07100a;border-color:#2ecc71}
+.post{background:#101b14;border:1px solid #1d3023;border-radius:18px;padding:16px;margin-bottom:14px}.post-cabecalho{display:flex;align-items:center;gap:10px}.post-avatar{width:42px;height:42px;border-radius:50%;background:#173523;border:2px solid #2ecc71;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}.post-autor{flex:1}.post-autor b{display:block}.post-data{font-size:11px;color:#718078;margin-top:3px}.post-tipo{font-size:11px;color:#2ecc71;font-weight:800;margin-bottom:8px}.post-titulo{font-size:18px;font-weight:800;margin-top:14px}.post-descricao{color:#9aa69f;font-size:13px;line-height:1.5;margin-top:8px;white-space:pre-wrap}
+.video-box{position:relative;width:100%;padding-top:56.25%;margin-top:14px;border-radius:14px;overflow:hidden;background:#050b07}.video-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.youtube-mini{margin-top:14px;padding:12px;background:#0b160e;border:1px solid #1d3023;border-radius:12px;color:#8d9a92;font-size:12px}
+.grupo-box{margin-top:14px;padding:15px;background:#0b160e;border:1px solid #1d3023;border-radius:14px}.grupo-icone{font-size:38px}.grupo-categoria{color:#2ecc71;font-size:11px;font-weight:800;margin-top:5px}.btn-whatsapp{width:100%;padding:13px;margin-top:12px;border-radius:11px;background:#2ecc71;color:#07100a}.btn-excluir-post{width:100%;padding:10px;margin-top:9px;border-radius:11px;background:#26382c;color:#fff;font-size:12px}.vazio{text-align:center;color:#718078;padding:30px 15px}.small-note{color:#718078;font-size:12px;line-height:1.5;margin-top:8px}.cor-opcoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.cor-opcoes button{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #26382c}.preview-contador{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px;background:#0b160e;border-radius:14px}.preview-contador img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #2ecc71}.press-note{color:#718078;font-size:11px;margin-top:8px}
+.menu{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:72px;display:flex;justify-content:space-around;align-items:center;background:#0c150f;border-top:1px solid #1b2b20;z-index:50}.menu button{background:none;color:#69766e;font-size:10px;padding:7px}.menu button.ativo{color:#2ecc71}
+.modal-fundo{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:18px;z-index:1000}.modal-fundo.ativo{display:flex}.modal-ajuste{width:100%;max-width:390px;max-height:90vh;overflow-y:auto;background:#101b14;border:1px solid #1d3023;border-radius:22px;padding:22px}.modal-ajuste h2{margin-bottom:7px}.modal-ajuste p{color:#89968e;font-size:13px;line-height:1.5}.modal-botoes{display:flex;gap:8px;margin-top:10px}.modal-botoes button{flex:1;padding:13px;border-radius:12px}.btn-fechar-modal{background:#26382c;color:#fff}
+.tipo-publicacao{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.tipo-publicacao button{padding:18px 10px;border-radius:15px;background:#173523;color:#fff;border:1px solid #26382c;font-size:14px}.form-publicacao{display:none}.form-publicacao.ativo{display:block}.btn-voltar{background:none;color:#8d9a92;margin-bottom:10px;padding:0}
+.publico-topo{text-align:center}.publico-avatar{width:92px;height:92px;margin:auto;border-radius:50%;border:3px solid #2ecc71;background:#173523;display:flex;align-items:center;justify-content:center;font-size:42px;overflow:hidden}.publico-nome{font-size:25px;font-weight:900;margin-top:12px}.publico-patente{color:#2ecc71;font-weight:800;margin-top:5px}.publico-rank{color:#89968e;margin-top:5px}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:18px}.stat{background:#0b160e;border:1px solid #1d3023;border-radius:14px;padding:14px}.stat b{display:block;font-size:20px}.stat span{color:#77857c;font-size:11px}.conquistas{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.conquista{background:#173523;border:1px solid #274a32;padding:7px 9px;border-radius:99px;font-size:11px;color:#d5e4da}.publico-acoes{display:flex;gap:8px;margin-top:15px}.publico-acoes button{flex:1;padding:12px;border-radius:11px;background:#26382c;color:#fff}
+
+/* MISSÕES */
+.missoes-filtros{display:flex;gap:8px;overflow-x:auto;margin:15px 0}.missoes-filtros button{white-space:nowrap;padding:9px 13px;border-radius:99px;background:#173523;color:#b9c8bf;border:1px solid #26382c}.missoes-filtros button.ativo{background:#2ecc71;color:#07100a}
+.missao{background:#0d1711;border:1px solid #1d3023;border-radius:16px;padding:15px;margin-bottom:10px}.missao.concluida{border-color:#2ecc71;background:#102419}.missao-topo{display:flex;gap:12px;align-items:flex-start}.missao-numero{width:38px;height:38px;flex:none;border-radius:50%;background:#173523;color:#2ecc71;display:flex;align-items:center;justify-content:center;font-weight:900}.missao h3{font-size:16px;line-height:1.3}.missao p{font-size:12px;color:#89968e;line-height:1.5;margin-top:6px}.missao-meta{font-size:11px;color:#718078;margin-top:9px}.missao-acoes{display:flex;gap:8px;margin-top:11px}.missao-acoes button{flex:1;padding:10px;border-radius:10px;background:#2ecc71;color:#07100a}.missao-acoes button.sec{background:#26382c;color:#fff}.missao-progress{height:7px;background:#07100a;border-radius:99px;overflow:hidden;margin-top:9px}.missao-progress i{display:block;height:100%;background:#2ecc71}.missao-check{color:#2ecc71;font-weight:800}
+.xp-box{background:linear-gradient(135deg,#10291a,#0b160e);border:1px solid #244a31;border-radius:16px;padding:16px;margin-bottom:15px}.xp-num{font-size:25px;font-weight:900;color:#2ecc71}.xp-label{font-size:11px;color:#89968e}.missao-nota{font-size:11px;color:#718078;line-height:1.5;margin-top:12px}
+</style>
+</head>
+<body>
+
+<div id="telaLogin" class="login">
+<div class="login-box">
+<div class="logo">LIBERTA</div>
+<p class="subtitulo">Comece sua jornada.</p>
+<input id="email" type="email" placeholder="Seu e-mail">
+<input id="senha" type="password" placeholder="Sua senha">
+<button class="btn btn-principal" onclick="entrarEmail()">🔐 Entrar</button>
+<button class="btn btn-secundario" onclick="criarConta()">📧 Criar conta</button>
+<button class="btn btn-convidado" onclick="entrarConvidado()">👻 Entrar como convidado</button>
+<div id="mensagemLogin" class="mensagem-login"></div>
+</div>
+</div>
+
+<div id="app">
+<header><h1>LIBERTA</h1><p>Olá, <span id="nomeUsuario"></span> 👋</p></header>
+
+<section id="contador" class="pagina ativa">
+<div class="card contador-card">
+<div class="contador-titulo"><p>SUA JORNADA</p><button class="btn-engrenagem" onclick="abrirAjuste()">⚙️</button></div>
+<div id="contadorCirculo" class="contador-circulo"><img id="contadorFoto" class="contador-foto" alt="Foto no contador"><div id="contadorFotoFallback" class="contador-foto-fallback">👤</div><div id="dias" class="numero-dias">0</div><div class="label-dias">DIAS</div></div><div class="small-note">Pressione o contador por 2 segundos para personalizá-lo.</div>
+<div class="tempo-box">
+<div class="tempo-item"><span id="horas" class="tempo-numero">00</span><span class="tempo-label">Horas</span></div>
+<div class="tempo-item"><span id="minutos" class="tempo-numero">00</span><span class="tempo-label">Minutos</span></div>
+<div class="tempo-item"><span id="segundos" class="tempo-numero">00</span><span class="tempo-label">Segundos</span></div>
+</div>
+<div id="patenteAtualContador" class="patente-box"></div>
+<button class="btn-recomecar" onclick="recomecar()">🔄 Recomeçar contador</button>
+</div>
+</section>
+
+<section id="ranking" class="pagina"><div class="card"><h2>🏆 Classificação global</h2><p class="small-note">Toque em qualquer jogador para abrir o perfil e ver as estatísticas públicas.</p><div id="listaRanking"></div></div></section>
+
+<section id="patentes" class="pagina"><div class="card"><h2>🎖️ Patentes</h2><p class="small-note">Sua evolução no LIBERTA. As patentes acompanham os dias da sua jornada.</p><div id="listaPatentes" class="patente-list"></div></div></section>
+
+<section id="missoes" class="pagina">
+<div class="card">
+<h2>🎯 Missões</h2>
+<p class="small-note">Complete desafios de evolução e registre seu progresso.</p>
+<div class="xp-box"><div class="xp-num" id="xpTotal">0 ⭐</div><div class="xp-label">PONTOS DE MISSÃO</div><div class="progress"><i id="xpBar" style="width:0%"></i></div></div>
+<div class="missoes-filtros">
+<button class="ativo" onclick="filtrarMissoes('todas',this)">🎯 Todas</button>
+<button onclick="filtrarMissoes('disponiveis',this)">🔥 Disponíveis</button>
+<button onclick="filtrarMissoes('concluidas',this)">✅ Concluídas</button>
+</div>
+<div id="listaMissoes"></div>
+<p class="missao-nota">As missões são desafios pessoais. Marque uma missão como concluída somente quando você realmente tiver cumprido o que ela pede.</p>
+</div>
+</section>
+
+<section id="comunidade" class="pagina">
+<div class="card">
+<div class="comunidade-topo"><div><h2>🌎 Comunidade</h2><p class="small-note">Compartilhe vídeos e comunidades com a rapaziada.</p></div><button class="btn-publicar" onclick="abrirPublicacao()" title="Criar publicação">＋</button></div>
+<div class="filtro-comunidade">
+<button class="ativo" onclick="filtrarComunidade('todos',this)">🌎 Todos</button>
+<button onclick="filtrarComunidade('youtube',this)">▶️ YouTube</button>
+<button onclick="filtrarComunidade('whatsapp',this)">👥 Grupos</button>
+</div>
+<div id="listaComunidade"><div class="vazio">Carregando comunidade...</div></div>
+</div>
+</section>
+
+<section id="chatPagina" class="pagina">
+<div class="card"><h2>💬 Chat global</h2><div id="chat" class="chat"></div><div class="chat-input"><input id="mensagem" maxlength="200" placeholder="Digite uma mensagem..."><button onclick="enviarMensagem()">Enviar</button></div></div>
+</section>
+
+<section id="perfil" class="pagina">
+<div class="card">
+<div class="perfil-topo"><div id="avatar" class="avatar">👤</div><div id="perfilNome" class="perfil-nome">Usuário</div><div id="perfilGenero" class="perfil-genero">Não informado</div><div id="perfilVicio" class="perfil-vicio">Vício enfrentado: Não informado</div></div>
+<div class="separador"></div>
+<h2>✏️ Editar perfil</h2>
+<input id="novoNome" type="text" maxlength="20" placeholder="Novo nome">
+<select id="novoGenero"><option value="">Selecione o gênero</option><option value="Masculino">Masculino</option><option value="Feminino">Feminino</option></select>
+<input id="novoVicio" type="text" maxlength="80" placeholder="Vício que você está enfrentando (opcional)">
+<button class="btn-salvar-perfil" onclick="salvarPerfil()">💾 Salvar alterações</button>
+<p id="mensagemPerfil" class="mensagem-perfil"></p>
+<input id="fotoPerfil" class="input-foto" type="file" accept="image/*" onchange="selecionarFoto(event)">
+<button class="btn-mudar-perfil" onclick="abrirGaleria()">📸 Mudar foto do perfil</button>
+<div class="separador"></div>
+<p style="color:#9aa69f">Dias atuais: <strong id="perfilDias">0</strong></p>
+<div id="meuResumoPatente" class="patente-box"></div>
+<button class="btn-recomecar" onclick="abrirMeuPerfilPublico()">👁️ Ver meu perfil público</button>
+<button class="btn-recomecar" onclick="sair()">🚪 Sair da conta</button>
+</div>
+</section>
+
+<nav class="menu">
+<button class="ativo" onclick="abrirPagina('contador',this)">⏱️<br>Contador</button>
+<button onclick="abrirPagina('ranking',this)">🏆<br>Ranking</button>
+<button onclick="abrirPagina('patentes',this)">🎖️<br>Patentes</button>
+<button onclick="abrirPagina('missoes',this)">🎯<br>Missões</button>
+<button onclick="abrirPagina('comunidade',this)">🌎<br>Comunidade</button>
+<button onclick="abrirPagina('chatPagina',this)">💬<br>Chat</button>
+<button onclick="abrirPagina('perfil',this)">👤<br>Perfil</button>
+</nav>
+</div>
+
+<div id="modalPublicacao" class="modal-fundo">
+<div class="modal-ajuste">
+<h2>➕ Nova publicação</h2><p>Escolha o que você deseja compartilhar.</p>
+<div id="escolhaTipo" class="tipo-publicacao"><button onclick="escolherTipoPublicacao('youtube')">▶️<br><br>Vídeo do YouTube</button><button onclick="escolherTipoPublicacao('whatsapp')">👥<br><br>Grupo do WhatsApp</button></div>
+<div id="formYoutube" class="form-publicacao"><button class="btn-voltar" onclick="voltarTipoPublicacao()">← Voltar</button><h3>▶️ Compartilhar vídeo</h3><input id="youtubeTitulo" maxlength="100" placeholder="Título do vídeo"><textarea id="youtubeDescricao" maxlength="500" placeholder="Sobre o que é esse vídeo?"></textarea><input id="youtubeUrl" type="url" placeholder="Cole o link do YouTube"><div class="modal-botoes"><button class="btn-fechar-modal" onclick="fecharPublicacao()">Cancelar</button><button class="btn-principal" onclick="publicarYoutube()">🚀 Publicar</button></div><p id="mensagemYoutube" class="mensagem-perfil"></p></div>
+<div id="formWhatsapp" class="form-publicacao"><button class="btn-voltar" onclick="voltarTipoPublicacao()">← Voltar</button><h3>👥 Compartilhar grupo</h3><input id="grupoNome" maxlength="80" placeholder="Nome do grupo"><textarea id="grupoDescricao" maxlength="500" placeholder="Explique para que serve o grupo..."></textarea><select id="grupoCategoria"><option value="">Escolha uma categoria</option><option value="Apoio">🤝 Apoio</option><option value="Desafios">🏆 Desafios</option><option value="Conversa">💬 Conversa</option><option value="Comunidade">🌎 Comunidade</option><option value="Outro">📌 Outro</option></select><input id="grupoConvite" type="url" placeholder="Cole o link de convite do WhatsApp"><div class="modal-botoes"><button class="btn-fechar-modal" onclick="fecharPublicacao()">Cancelar</button><button class="btn-principal" onclick="publicarGrupo()">🚀 Publicar</button></div><p id="mensagemWhatsapp" class="mensagem-perfil"></p></div>
+</div>
+</div>
+
+<div id="modalContadorVisual" class="modal-fundo"><div class="modal-ajuste"><h2>🎨 Personalizar contador</h2><p>Escolha uma cor e, se quiser, coloque sua foto de perfil no contador.</p><div class="separador"></div><b>Cor do contador</b><div class="cor-opcoes"><button style="background:#2ecc71" onclick="escolherCorContador('#2ecc71')"></button><button style="background:#3498db" onclick="escolherCorContador('#3498db')"></button><button style="background:#9b59b6" onclick="escolherCorContador('#9b59b6')"></button><button style="background:#f1c40f" onclick="escolherCorContador('#f1c40f')"></button><button style="background:#e67e22" onclick="escolherCorContador('#e67e22')"></button><button style="background:#e74c3c" onclick="escolherCorContador('#e74c3c')"></button></div><div class="separador"></div><b>Foto no contador</b><div class="preview-contador"><img id="previewFotoContador" style="display:none" alt=""><span id="previewFallbackContador">👤 Foto do seu perfil</span></div><input id="fotoContador" class="input-foto" type="file" accept="image/*" onchange="selecionarFotoContador(event)"><button class="btn btn-secundario" onclick="abrirGaleriaContador()">📷 Escolher foto</button><button class="btn btn-secundario" onclick="removerFotoContador()">🚫 Remover foto do contador</button><div class="press-note">Pressione o contador por 2 segundos para abrir este painel.</div><button class="btn btn-secundario" onclick="fecharContadorVisual()">Fechar</button></div></div>
+
+<div id="modalAjuste" class="modal-fundo"><div class="modal-ajuste"><h2>⚙️ Ajustar progresso</h2><p>Defina o tempo que deseja salvar.</p><input id="ajusteDias" type="number" min="0" placeholder="Dias"><input id="ajusteHoras" type="number" min="0" max="23" placeholder="Horas (0-23)"><input id="ajusteMinutos" type="number" min="0" max="59" placeholder="Minutos (0-59)"><input id="ajusteSegundos" type="number" min="0" max="59" placeholder="Segundos (0-59)"><div class="modal-botoes"><button class="btn-fechar-modal" onclick="fecharAjuste()">Cancelar</button><button class="btn-principal" onclick="salvarProgresso()">💾 Salvar</button></div><p id="mensagemAjuste" class="mensagem-perfil"></p></div></div>
+
+<div id="perfilPublicoModal" class="modal-fundo"><div class="modal-ajuste publico"><div class="publico-topo"><div id="publicoAvatar" class="publico-avatar">👤</div><div id="publicoNome" class="publico-nome">Usuário</div><div id="publicoPatente" class="publico-patente"></div><div id="publicoRank" class="publico-rank"></div><div id="publicoVicio" class="publico-vicio">Vício enfrentado: Não informado</div></div><div id="publicoPatenteBox" class="patente-box"></div><div id="publicoStats" class="stats-grid"></div><div class="card" style="margin-top:15px;margin-bottom:0"><h3>🏅 Conquistas</h3><div id="publicoConquistas" class="conquistas"></div></div><div class="publico-acoes"><button onclick="fecharPerfilPublico()">Fechar</button></div></div></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInAnonymously,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,collection,addDoc,deleteDoc,query,orderBy,limit,onSnapshot,Timestamp,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig={apiKey:"AIzaSyCfJCAa9FYR6uwZuGnxibvxffF4liIiKBc",authDomain:"nofap-365.firebaseapp.com",projectId:"nofap-365",storageBucket:"nofap-365.firebasestorage.app",messagingSenderId:"835673289908",appId:"1:835673289908:web:a946230464bc47eab713e1",measurementId:"G-HD62NKQCTY"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+
+let usuario=null,dadosUsuario=null,inicio=null,intervalo=null,cancelarRanking=null,cancelarChat=null,cancelarComunidade=null,cancelarMissoes=null,rankingCache=[],filtroAtual="todos",filtroMissoesAtual="todas";
+
+const PATENTES=[
+["Recruta",1,"🪖"],["Soldado",3,"🎖️"],["Cabo",7,"🛡️"],["3º Sargento",10,"⚔️"],["2º Sargento",14,"🎖️"],["1º Sargento",18,"🏅"],["Subtenente",22,"⭐"],["Aspirante",26,"🌟"],["2º Tenente",30,"🔰"],["1º Tenente",35,"🔰"],["Capitão",40,"🏵️"],["Major",45,"🎗️"],["Tenente-Coronel",50,"🎖️"],["Coronel",55,"🏆"],["General de Brigada",60,"⭐"],["General de Divisão",65,"🌟"],["General de Exército",70,"👑"],["Almirante",75,"⚓"],["Almirante de Esquadra",80,"⚓"],["Almirante de Frota",85,"🌊"],["Marechal",90,"👑"],["Marechal Supremo",100,"🏆"],["Mestre",150,"🧭"],["Veterano",200,"🛡️"],["Elite",250,"⚔️"],["Mestre Supremo",300,"👑"],["Lendário",366,"🏆"]
+];
+
+const MISSOES=[
+{id:1,titulo:"Fazer 10 flexões no chão",desc:"Complete 10 flexões no chão.",tipo:"manual",recompensa:50},
+{id:2,titulo:"Tomar sol por 10 minutos",desc:"Passe 10 minutos tomando sol com segurança.",tipo:"manual",recompensa:50},
+{id:3,titulo:"Ir à igreja",desc:"Participe de um momento de igreja/comunidade de fé.",tipo:"manual",recompensa:75},
+{id:4,titulo:"Chegar aos 7 dias",desc:"Chegue aos 7 dias sem cometer os atos do vício.",tipo:"dias",dias:7,recompensa:200},
+{id:5,titulo:"Perdoar quem te fez mal por 7 dias",desc:"Pratique o perdão durante 7 dias, sem guardar a intenção de vingança.",tipo:"manual7",dias:7,recompensa:250},
+{id:6,titulo:"Orar de manhã, tarde e noite",desc:"Faça seus momentos de oração pela manhã, à tarde e à noite.",tipo:"manual",recompensa:100},
+{id:7,titulo:"Seguir um canal de evolução por 7 dias",desc:"Acompanhe diariamente um canal ativo de evolução durante 7 dias.",tipo:"manual7",dias:7,recompensa:200},
+{id:8,titulo:"Compartilhar vídeos de evolução por 7 dias",desc:"Compartilhe vídeos de evolução no grupo de WhatsApp durante 7 dias.",tipo:"manual7",dias:7,recompensa:200},
+{id:9,titulo:"Cortar os gatilhos por 30 dias",desc:"Identifique e evite gatilhos que possam te levar ao comportamento que você quer abandonar por 30 dias.",tipo:"dias",dias:30,recompensa:500},
+{id:10,titulo:"Chegar aos 7 dias sem cometer os atos",desc:"Alcance novamente uma sequência de 7 dias.",tipo:"dias",dias:7,recompensa:200},
+{id:11,titulo:"Criar uma estratégia contra recaídas",desc:"Escreva uma estratégia pessoal para lidar com gatilhos e situações de risco.",tipo:"texto",recompensa:150},
+{id:12,titulo:"Treinar o corpo por 30 dias",desc:"Faça exercícios físicos de sua escolha durante 30 dias e registre seu antes/depois se quiser.",tipo:"dias",dias:30,recompensa:500},
+{id:13,titulo:"Tomar 2 litros de água hoje",desc:"Beba aproximadamente 2 litros de água ao longo do dia, conforme suas necessidades.",tipo:"manual",recompensa:75},
+{id:14,titulo:"Fazer um esporte",desc:"Pratique um esporte ou atividade física que você goste.",tipo:"manual",recompensa:100},
+{id:15,titulo:"Ficar 31 dias sem pornografia e masturbação",desc:"Alcance 31 dias sem pornografia e masturbação.",tipo:"dias",dias:31,recompensa:750},
+{id:16,titulo:"Fazer isso por 1 ano",desc:"Complete 365 dias de jornada. Em breve, novas missões.",tipo:"dias",dias:365,recompensa:2000}
+];
+
+function patenteParaDias(d){let a=PATENTES[0];for(const p of PATENTES)if(d>=p[1])a=p;return a}
+function proximaPatente(d){for(const p of PATENTES)if(d<p[1])return p;return null}
+function pontosParaDias(d){return d*100}
+function progressoPatente(d){const a=patenteParaDias(d),n=proximaPatente(d);if(!n)return 100;const f=Math.max(1,n[1]-a[1]);return Math.min(100,Math.max(0,((d-a[1])/f)*100))}
+function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function mostrarLogin(t){document.getElementById("mensagemLogin").innerText=t}
+function traduzirErro(e){switch(e.code){case"auth/email-already-in-use":return"Esse e-mail já possui uma conta.";case"auth/invalid-email":return"E-mail inválido.";case"auth/weak-password":return"A senha precisa ter pelo menos 6 caracteres.";case"auth/invalid-credential":return"E-mail ou senha incorretos.";case"auth/operation-not-allowed":return"Esse método de login não está ativado no Firebase.";case"auth/network-request-failed":return"Problema de conexão.";default:return"Erro: "+(e.code||"desconhecido")}}
+window.criarConta=async()=>{const email=document.getElementById("email").value.trim(),senha=document.getElementById("senha").value;if(!email||!senha)return mostrarLogin("Digite seu e-mail e sua senha.");if(senha.length<6)return mostrarLogin("A senha precisa ter pelo menos 6 caracteres.");try{mostrarLogin("Criando conta...");const r=await createUserWithEmailAndPassword(auth,email,senha);await criarDadosUsuario(r.user)}catch(e){mostrarLogin(traduzirErro(e))}}
+window.entrarEmail=async()=>{const email=document.getElementById("email").value.trim(),senha=document.getElementById("senha").value;if(!email||!senha)return mostrarLogin("Digite seu e-mail e sua senha.");try{mostrarLogin("Entrando...");await signInWithEmailAndPassword(auth,email,senha)}catch(e){mostrarLogin(traduzirErro(e))}}
+window.entrarConvidado=async()=>{try{mostrarLogin("Entrando como convidado...");await signInAnonymously(auth)}catch(e){mostrarLogin(traduzirErro(e))}}
+
+async function criarDadosUsuario(user){
+const ref=doc(db,"usuarios",user.uid),ex=await getDoc(ref);if(ex.exists()){dadosUsuario=ex.data();return}
+inicio=Date.now();dadosUsuario={uid:user.uid,nome:user.isAnonymous?"Convidado_"+user.uid.substring(0,6):(user.email?user.email.split("@")[0]:"Usuário"),genero:"",email:user.email||"",fotoPerfil:"",inicio:Timestamp.fromMillis(inicio),criadoEm:serverTimestamp(),ultimoAcesso:Timestamp.fromMillis(inicio),missoes:{},xpMissoes:0,vicio:""};
+await setDoc(ref,dadosUsuario)
+}
+async function verificarInatividade(ref){
+const agora=Date.now();
+const ultimo=dadosUsuario.ultimoAcesso?.toMillis?dadosUsuario.ultimoAcesso.toMillis():agora;
+const diasInativo=Math.floor(Math.max(0,agora-ultimo)/86400000);
+if(diasInativo>=30){
+  const nomePadrao=usuario.isAnonymous?"Convidado_"+usuario.uid.substring(0,6):(usuario.email?usuario.email.split("@")[0]:"Usuário");
+  const ts=Timestamp.fromMillis(agora);
+  const reset={nome:nomePadrao,genero:"",fotoPerfil:"",vicio:"",inicio:ts,ultimoAcesso:ts,missoes:{},xpMissoes:0,contadorCor:"#2ecc71",contadorFoto:""};
+  await updateDoc(ref,reset);
+  dadosUsuario={...dadosUsuario,...reset};
+  inicio=agora;
+  setTimeout(()=>alert("🔄 Sua conta foi reiniciada por ficar 30 dias sem acessar o LIBERTA. Seus dias, missões, pontos e dados do perfil foram zerados. A conta continua ativa e você pode começar novamente!"),100);
+  return true;
+}
+if(diasInativo>=25){
+  setTimeout(()=>alert("⚠️ Atenção! Sua conta está há "+diasInativo+" dias sem acessar o LIBERTA. Se ficar 30 dias sem entrar, seu progresso será reiniciado. Entre novamente para continuar sua jornada."),100);
+}
+const ts=Timestamp.fromMillis(agora);
+await updateDoc(ref,{ultimoAcesso:ts});
+dadosUsuario.ultimoAcesso=ts;
+return false;
+}
+
+async function carregarUsuario(){const ref=doc(db,"usuarios",usuario.uid),r=await getDoc(ref);if(!r.exists())await criarDadosUsuario(usuario);else dadosUsuario=r.data();if(!dadosUsuario.ultimoAcesso){const ts=Timestamp.fromMillis(Date.now());dadosUsuario.ultimoAcesso=ts;await updateDoc(ref,{ultimoAcesso:ts})}await verificarInatividade(ref);inicio=dadosUsuario.inicio?.toMillis?dadosUsuario.inicio.toMillis():Date.now();if(!dadosUsuario.missoes)dadosUsuario.missoes={};if(typeof dadosUsuario.xpMissoes!=="number")dadosUsuario.xpMissoes=0;if(typeof dadosUsuario.vicio!=="string")dadosUsuario.vicio="";iniciarApp()}
+
+function diasDoUsuario(j){const i=j.inicio?.toMillis?j.inicio.toMillis():Date.now();return Math.max(0,Math.floor((Date.now()-i)/86400000))}
+function iniciarApp(){document.getElementById("telaLogin").style.display="none";document.getElementById("app").style.display="block";atualizarPerfilTela();atualizarContador();clearInterval(intervalo);intervalo=setInterval(()=>{atualizarContador();atualizarMissaoAutomaticas()},1000);renderPatentes();renderMissoes();aplicarVisualContador();iniciarRanking();iniciarChat();iniciarComunidade();iniciarLongPressContador()}
+function avatarElemento(container,dados){container.innerHTML="";if(dados.fotoPerfil?.startsWith("data:image")){const im=document.createElement("img");im.src=dados.fotoPerfil;im.alt="Foto de "+(dados.nome||"Usuário");container.appendChild(im)}else container.innerText=dados.genero==="Masculino"?"👨":dados.genero==="Feminino"?"👩":"👤"}
+function atualizarPerfilTela(){const nome=dadosUsuario.nome||"Usuário",gen=dadosUsuario.genero||"",vicio=dadosUsuario.vicio||"";document.getElementById("nomeUsuario").innerText=nome;document.getElementById("perfilNome").innerText=nome;document.getElementById("novoNome").value=nome;document.getElementById("novoGenero").value=gen;document.getElementById("novoVicio").value=vicio;document.getElementById("perfilGenero").innerText=gen||"Gênero não informado";document.getElementById("perfilVicio").innerText="Vício enfrentado: "+(vicio||"Não informado");avatarElemento(document.getElementById("avatar"),dadosUsuario);renderResumoPatente()}
+function atualizarContador(){if(!inicio)return;const total=Math.max(0,Math.floor((Date.now()-inicio)/1000)),d=Math.floor(total/86400),h=Math.floor(total%86400/3600),m=Math.floor(total%3600/60),s=total%60;document.getElementById("dias").innerText=d;document.getElementById("horas").innerText=String(h).padStart(2,"0");document.getElementById("minutos").innerText=String(m).padStart(2,"0");document.getElementById("segundos").innerText=String(s).padStart(2,"0");document.getElementById("perfilDias").innerText=d;renderResumoPatente(d);document.getElementById("patenteAtualContador").innerHTML=patenteHtml(d);renderMissoes()}
+
+function patenteHtml(d){const p=patenteParaDias(d),n=proximaPatente(d);return `<div class="icone">${p[2]}</div><h3>${esc(p[0])}</h3><div style="color:#89968e;font-size:12px">${d} dias de jornada</div>${n?`<div class="proximo">Próxima: ${n[2]} ${esc(n[0])} — dia ${n[1]}</div><div class="progress"><i style="width:${progressoPatente(d)}%"></i></div>`:`<div class="proximo">👑 Você alcançou a patente máxima!</div>`}`}
+function renderResumoPatente(d=diasDoUsuario(dadosUsuario)){document.getElementById("meuResumoPatente").innerHTML=patenteHtml(d)}
+function renderPatentes(){const d=diasDoUsuario(dadosUsuario),box=document.getElementById("listaPatentes");box.innerHTML=PATENTES.map(p=>`<div class="patente-item ${p[0]===patenteParaDias(d)[0]?"atual":""}"><div class="patente-icon">${p[2]}</div><div class="patente-info"><b>${esc(p[0])}</b><span>${p[1]===150?"Meta especial":"Desbloqueia a partir de "+p[1]+" dias"}</span></div><div class="patente-dia">${d>=p[1]?"✓":"D"+p[1]}</div></div>`).join("")}
+
+function iniciarRanking(){if(cancelarRanking)cancelarRanking();cancelarRanking=onSnapshot(collection(db,"usuarios"),snap=>{rankingCache=[];snap.forEach(x=>rankingCache.push({...x.data(),uid:x.id}));rankingCache.sort((a,b)=>diasDoUsuario(b)-diasDoUsuario(a));renderRanking()})}
+function renderRanking(){const lista=document.getElementById("listaRanking");lista.innerHTML="";if(!rankingCache.length){lista.innerHTML='<div class="vazio">Nenhum jogador ainda.</div>';return}rankingCache.slice(0,200).forEach((j,i)=>{const d=diasDoUsuario(j),p=patenteParaDias(d),el=document.createElement("div");el.className="jogador";el.onclick=()=>abrirPerfilPublico(j);const pos=i===0?"🥇":i===1?"🥈":i===2?"🥉":"#"+(i+1);el.innerHTML=`<div class="posicao">${pos}</div><div class="avatar-ranking"></div><div class="nome-jogador"><b>${esc(j.nome||"Usuário")}</b><div class="ranking-badge">${p[2]} ${esc(p[0])}</div><div class="ranking-vicio">🎯 ${esc(j.vicio||"Não informado")}</div></div><div class="pontos"><b>${pontosParaDias(d).toLocaleString("pt-BR")} ⭐</b><br>${d} dias</div>`;avatarElemento(el.querySelector(".avatar-ranking"),j);lista.appendChild(el)})}
+
+function iniciarComunidade(){if(cancelarComunidade)cancelarComunidade();const q=query(collection(db,"comunidade_posts"),orderBy("criadoEm","desc"),limit(100));cancelarComunidade=onSnapshot(q,snap=>{const posts=[];snap.forEach(item=>posts.push({id:item.id,...item.data()}));renderComunidade(posts)},()=>document.getElementById("listaComunidade").innerHTML='<div class="vazio">Não foi possível carregar a comunidade.</div>')}
+function renderComunidade(posts){const lista=document.getElementById("listaComunidade"),filtrados=filtroAtual==="todos"?posts:posts.filter(p=>p.tipo===filtroAtual);lista.innerHTML="";if(!filtrados.length){lista.innerHTML='<div class="vazio">Ainda não existem publicações.<br><br>Seja o primeiro a publicar! 🚀</div>';return}filtrados.forEach(p=>lista.appendChild(criarPostElemento(p)))}
+function criarPostElemento(post){const el=document.createElement("article");el.className="post";const cab=document.createElement("div");cab.className="post-cabecalho";const av=document.createElement("div");av.className="post-avatar";avatarElemento(av,{nome:post.autorNome,genero:post.autorGenero||"",fotoPerfil:post.autorFoto||""});const autor=document.createElement("div");autor.className="post-autor";const nome=document.createElement("b");nome.innerText=post.autorNome||"Usuário";const data=document.createElement("div");data.className="post-data";data.innerText=formatarData(post.criadoEm);autor.append(nome,data);cab.append(av,autor);el.appendChild(cab);const tipo=document.createElement("div");tipo.className="post-tipo";tipo.innerText=post.tipo==="youtube"?"▶️ VÍDEO DO YOUTUBE":"👥 GRUPO DO WHATSAPP";el.appendChild(tipo);const titulo=document.createElement("div");titulo.className="post-titulo";titulo.innerText=post.titulo||"Sem título";el.appendChild(titulo);if(post.descricao){const desc=document.createElement("div");desc.className="post-descricao";desc.innerText=post.descricao;el.appendChild(desc)}if(post.tipo==="youtube")criarYoutube(el,post.url);if(post.tipo==="whatsapp")criarGrupoWhatsapp(el,post);if(usuario&&post.autorId===usuario.uid){const b=document.createElement("button");b.className="btn-excluir-post";b.innerText="🗑️ Excluir minha publicação";b.onclick=()=>excluirPublicacao(post.id);el.appendChild(b)}return el}
+function criarYoutube(container,url){const id=extrairYoutubeId(url);if(!id){const a=document.createElement("div");a.className="youtube-mini";a.innerText="⚠️ Link do YouTube inválido.";container.appendChild(a);return}const box=document.createElement("div");box.className="video-box";const iframe=document.createElement("iframe");iframe.src="https://www.youtube.com/embed/"+encodeURIComponent(id);iframe.title="Vídeo do YouTube";iframe.loading="lazy";iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";iframe.allowFullscreen=true;box.appendChild(iframe);container.appendChild(box)}
+function extrairYoutubeId(url){try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.replace("/","").split("/")[0];if(u.hostname.includes("youtube.com")){if(u.searchParams.get("v"))return u.searchParams.get("v");const partes=u.pathname.split("/"),i=partes.indexOf("shorts"),e=partes.indexOf("embed");if(i>=0&&partes[i+1])return partes[i+1];if(e>=0&&partes[e+1])return partes[e+1]}}catch(e){}return null}
+function criarGrupoWhatsapp(container,post){const box=document.createElement("div");box.className="grupo-box";const ic=document.createElement("div");ic.className="grupo-icone";ic.innerText="👥";const cat=document.createElement("div");cat.className="grupo-categoria";cat.innerText=post.categoria?"📌 "+post.categoria:"📌 Comunidade";const b=document.createElement("button");b.className="btn-whatsapp";b.innerText="🔗 Abrir grupo";b.onclick=()=>{const u=validarWhatsappUrl(post.url);if(!u)return alert("Esse link de grupo não é válido.");window.open(u,"_blank","noopener,noreferrer")};box.append(ic,cat,b);container.appendChild(box)}
+function validarWhatsappUrl(url){try{const u=new URL(url),h=u.hostname.toLowerCase();if(h==="chat.whatsapp.com"||h==="www.chat.whatsapp.com")return u.href}catch(e){}return null}
+function formatarData(timestamp){if(!timestamp)return"Agora";let d;try{d=timestamp.toDate?timestamp.toDate():new Date(timestamp)}catch(e){return"Agora"}return d.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})}
+window.filtrarComunidade=(tipo,botao)=>{filtroAtual=tipo;document.querySelectorAll(".filtro-comunidade button").forEach(b=>b.classList.remove("ativo"));botao.classList.add("ativo");iniciarComunidade()}
+window.abrirPublicacao=()=>{document.getElementById("modalPublicacao").classList.add("ativo");voltarTipoPublicacao()}
+window.fecharPublicacao=()=>{document.getElementById("modalPublicacao").classList.remove("ativo");limparFormularios()}
+window.escolherTipoPublicacao=tipo=>{document.getElementById("escolhaTipo").style.display="none";document.getElementById("formYoutube").classList.toggle("ativo",tipo==="youtube");document.getElementById("formWhatsapp").classList.toggle("ativo",tipo==="whatsapp")}
+window.voltarTipoPublicacao=()=>{document.getElementById("escolhaTipo").style.display="grid";document.getElementById("formYoutube").classList.remove("ativo");document.getElementById("formWhatsapp").classList.remove("ativo")}
+function limparFormularios(){["youtubeTitulo","youtubeDescricao","youtubeUrl","grupoNome","grupoDescricao","grupoConvite"].forEach(id=>document.getElementById(id).value="");document.getElementById("grupoCategoria").value="";document.getElementById("mensagemYoutube").innerText="";document.getElementById("mensagemWhatsapp").innerText=""}
+window.publicarYoutube=async()=>{const titulo=document.getElementById("youtubeTitulo").value.trim(),descricao=document.getElementById("youtubeDescricao").value.trim(),url=document.getElementById("youtubeUrl").value.trim(),msg=document.getElementById("mensagemYoutube");if(titulo.length<2){msg.innerText="Digite um título.";msg.className="mensagem-perfil erro";return}if(!extrairYoutubeId(url)){msg.innerText="Cole um link válido do YouTube.";msg.className="mensagem-perfil erro";return}try{msg.innerText="Publicando...";await addDoc(collection(db,"comunidade_posts"),{tipo:"youtube",titulo,descricao,url,autorId:usuario.uid,autorNome:dadosUsuario.nome||"Usuário",autorGenero:dadosUsuario.genero||"",autorFoto:dadosUsuario.fotoPerfil||"",criadoEm:serverTimestamp()});msg.innerText="✅ Publicado!";msg.className="mensagem-perfil sucesso";setTimeout(fecharPublicacao,600)}catch(e){console.error(e);msg.innerText="❌ Não foi possível publicar.";msg.className="mensagem-perfil erro"}}
+window.publicarGrupo=async()=>{const nome=document.getElementById("grupoNome").value.trim(),descricao=document.getElementById("grupoDescricao").value.trim(),categoria=document.getElementById("grupoCategoria").value,convite=document.getElementById("grupoConvite").value.trim(),msg=document.getElementById("mensagemWhatsapp");if(nome.length<2){msg.innerText="Digite o nome do grupo.";msg.className="mensagem-perfil erro";return}if(!validarWhatsappUrl(convite)){msg.innerText="Cole um link válido de convite do WhatsApp.";msg.className="mensagem-perfil erro";return}try{msg.innerText="Publicando...";await addDoc(collection(db,"comunidade_posts"),{tipo:"whatsapp",titulo:nome,descricao,categoria,url:convite,autorId:usuario.uid,autorNome:dadosUsuario.nome||"Usuário",autorGenero:dadosUsuario.genero||"",autorFoto:dadosUsuario.fotoPerfil||"",criadoEm:serverTimestamp()});msg.innerText="✅ Grupo publicado!";msg.className="mensagem-perfil sucesso";setTimeout(fecharPublicacao,600)}catch(e){console.error(e);msg.innerText="❌ Não foi possível publicar.";msg.className="mensagem-perfil erro"}}
+async function excluirPublicacao(id){if(!confirm("Excluir sua publicação?"))return;try{await deleteDoc(doc(db,"comunidade_posts",id))}catch(e){console.error(e);alert("Não foi possível excluir a publicação.")}}
+
+window.abrirPagina=(pagina,botao)=>{document.querySelectorAll(".pagina").forEach(p=>p.classList.remove("ativa"));document.getElementById(pagina).classList.add("ativa");document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("ativo"));botao.classList.add("ativo")}
+function aplicarVisualContador(){const cor=dadosUsuario?.contadorCor||"#2ecc71";const circulo=document.getElementById("contadorCirculo"),foto=document.getElementById("contadorFoto"),fallback=document.getElementById("contadorFotoFallback"),label=document.querySelector("#contadorCirculo .label-dias");if(circulo){circulo.style.borderColor=cor;circulo.style.boxShadow=`0 0 35px ${cor}33`}if(label)label.style.color=cor;const src=dadosUsuario?.contadorFoto||dadosUsuario?.fotoPerfil||"";if(foto){foto.src=src;foto.classList.toggle("visivel",!!src)}if(fallback)fallback.style.display=src?"none":"block";const preview=document.getElementById("previewFotoContador");if(preview){preview.src=src;preview.style.display=src?"block":"none";document.getElementById("previewFallbackContador").style.display=src?"none":"inline"}}
+function iniciarLongPressContador(){const alvo=document.getElementById("contadorCirculo");if(!alvo)return;let timer=null;const iniciar=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(navigator.vibrate)navigator.vibrate(35);abrirContadorVisual()},2000)};const cancelar=()=>clearTimeout(timer);["pointerup","pointerleave","pointercancel"].forEach(ev=>alvo.addEventListener(ev,cancelar));alvo.addEventListener("pointerdown",iniciar);alvo.addEventListener("contextmenu",e=>e.preventDefault())}
+window.abrirContadorVisual=()=>{aplicarVisualContador();document.getElementById("modalContadorVisual").classList.add("ativo")};window.fecharContadorVisual=()=>document.getElementById("modalContadorVisual").classList.remove("ativo");window.escolherCorContador=async cor=>{dadosUsuario.contadorCor=cor;aplicarVisualContador();try{await updateDoc(doc(db,"usuarios",usuario.uid),{contadorCor:cor})}catch(e){console.error(e)}};window.abrirGaleriaContador=()=>document.getElementById("fotoContador").click();window.selecionarFotoContador=async e=>{const a=e.target.files[0];if(!a)return;try{const foto=await comprimirImagem(a);dadosUsuario.contadorFoto=foto;aplicarVisualContador();await updateDoc(doc(db,"usuarios",usuario.uid),{contadorFoto:foto})}catch(err){alert("Não foi possível salvar a foto no contador.")}e.target.value=""};window.removerFotoContador=async()=>{dadosUsuario.contadorFoto="";aplicarVisualContador();try{await updateDoc(doc(db,"usuarios",usuario.uid),{contadorFoto:""})}catch(e){console.error(e)}};
+window.abrirAjuste=()=>{const t=Math.max(0,Math.floor((Date.now()-inicio)/1000)),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),s=t%60;["ajusteDias","ajusteHoras","ajusteMinutos","ajusteSegundos"].forEach((id,i)=>document.getElementById(id).value=[d,h,m,s][i]);document.getElementById("modalAjuste").classList.add("ativo")}
+window.fecharAjuste=()=>document.getElementById("modalAjuste").classList.remove("ativo")
+window.salvarProgresso=async()=>{let d=Math.max(0,Math.floor(Number(document.getElementById("ajusteDias").value)||0)),h=Math.min(23,Math.max(0,Math.floor(Number(document.getElementById("ajusteHoras").value)||0))),m=Math.min(59,Math.max(0,Math.floor(Number(document.getElementById("ajusteMinutos").value)||0))),s=Math.min(59,Math.max(0,Math.floor(Number(document.getElementById("ajusteSegundos").value)||0)));inicio=Date.now()-(d*86400+h*3600+m*60+s)*1000;try{const ts=Timestamp.fromMillis(inicio);await updateDoc(doc(db,"usuarios",usuario.uid),{inicio:ts});dadosUsuario.inicio=ts;atualizarContador();document.getElementById("mensagemAjuste").innerText="✅ Progresso salvo!";setTimeout(fecharAjuste,500)}catch(e){document.getElementById("mensagemAjuste").innerText="❌ Erro ao salvar."}}
+window.recomecar=async()=>{if(!confirm("Tem certeza que deseja recomeçar?"))return;inicio=Date.now();const ts=Timestamp.fromMillis(inicio);await updateDoc(doc(db,"usuarios",usuario.uid),{inicio:ts});dadosUsuario.inicio=ts;atualizarContador();renderRanking();renderMissoes()}
+window.salvarPerfil=async()=>{const nome=document.getElementById("novoNome").value.trim(),genero=document.getElementById("novoGenero").value,vicio=document.getElementById("novoVicio").value.trim();if(nome.length<2||nome.length>20)return mostrarPerfil("O nome deve ter entre 2 e 20 caracteres.",false);try{await updateDoc(doc(db,"usuarios",usuario.uid),{nome,genero,vicio});dadosUsuario.nome=nome;dadosUsuario.genero=genero;dadosUsuario.vicio=vicio;atualizarPerfilTela();renderRanking();mostrarPerfil("✅ Perfil atualizado!",true)}catch(e){mostrarPerfil("❌ Não foi possível salvar.",false)}}
+function mostrarPerfil(t,ok){const e=document.getElementById("mensagemPerfil");e.innerText=t;e.className="mensagem-perfil "+(ok?"sucesso":"erro");setTimeout(()=>e.innerText="",2500)}
+window.abrirGaleria=()=>document.getElementById("fotoPerfil").click()
+window.selecionarFoto=async e=>{const a=e.target.files[0];if(!a)return;try{const foto=await comprimirImagem(a);dadosUsuario.fotoPerfil=foto;atualizarPerfilTela();await updateDoc(doc(db,"usuarios",usuario.uid),{fotoPerfil:foto});renderRanking()}catch(err){alert("Não foi possível salvar a foto.")}e.target.value=""}
+function comprimirImagem(arq){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{let w=im.width,h=im.height,max=500;if(w>max||h>max){if(w>h){h=Math.round(h*max/w);w=max}else{w=Math.round(w*max/h);h=max}}const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);res(c.toDataURL("image/jpeg",.78))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(arq)})}
+
+function iniciarChat(){if(cancelarChat)cancelarChat();const q=query(collection(db,"mensagens"),orderBy("criadoEm","desc"),limit(100));cancelarChat=onSnapshot(q,s=>{const arr=[];s.forEach(x=>arr.push(x.data()));arr.reverse();const c=document.getElementById("chat");c.innerHTML="";arr.forEach(m=>{const d=document.createElement("div"),b=document.createElement("strong");d.className="mensagem";b.innerText=(m.nome||"Usuário")+": ";d.append(b,document.createTextNode(m.texto||""));c.appendChild(d)});c.scrollTop=c.scrollHeight})}
+window.enviarMensagem=async()=>{const i=document.getElementById("mensagem"),t=i.value.trim();if(!t||t.length>200)return;try{await addDoc(collection(db,"mensagens"),{uid:usuario.uid,nome:dadosUsuario.nome,texto:t,criadoEm:serverTimestamp()});i.value=""}catch(e){console.error(e)}}
+
+function missaoEstado(id){return dadosUsuario?.missoes?.[id]||{concluida:false,inicio:null,progresso:0}}
+function missaoPodeConcluir(m){const d=diasDoUsuario(dadosUsuario),e=missaoEstado(m.id);if(e.concluida)return false;if(m.tipo==="dias")return d>=m.dias;if(m.tipo==="manual7")return Number(e.progresso||0)>=m.dias;return true}
+function missaoTextoMeta(m,e){if(m.tipo==="dias")return m.dias+" dias necessários • Você tem "+diasDoUsuario(dadosUsuario)+" dias";if(m.tipo==="manual7")return "Progresso: "+Math.min(m.dias,Number(e.progresso||0))+"/"+m.dias+" dias";if(m.tipo==="texto")return "Escreva sua estratégia antes de concluir.";return "Missão manual"}
+function renderMissoes(){if(!dadosUsuario)return;const box=document.getElementById("listaMissoes"),d=diasDoUsuario(dadosUsuario),xp=Number(dadosUsuario.xpMissoes||0);document.getElementById("xpTotal").innerText=xp.toLocaleString("pt-BR")+" ⭐";document.getElementById("xpBar").style.width=Math.min(100,(xp/5000)*100)+"%";let arr=MISSOES;if(filtroMissoesAtual==="concluidas")arr=arr.filter(m=>missaoEstado(m.id).concluida);if(filtroMissoesAtual==="disponiveis")arr=arr.filter(m=>!missaoEstado(m.id).concluida);box.innerHTML=arr.map(m=>{const e=missaoEstado(m.id),con=e.concluida,ok=missaoPodeConcluir(m);return `<div class="missao ${con?"concluida":""}"><div class="missao-topo"><div class="missao-numero">${con?"✓":m.id}</div><div style="flex:1"><h3>${esc(m.titulo)}</h3><p>${esc(m.desc)}</p><div class="missao-meta">${missaoTextoMeta(m,e)}</div>${m.tipo==="manual7"?`<div class="missao-progress"><i style="width:${Math.min(100,(Number(e.progresso||0)/m.dias)*100)}%"></i></div>`:""}</div></div>${con?`<div class="missao-acoes"><button class="sec" disabled>✅ Concluída</button><button class="sec" onclick="resetarMissao(${m.id})">🔄 Começar do zero</button></div>`:`<div class="missao-acoes">${m.tipo==="manual7"?`<button class="sec" onclick="registrarDiaMissao(${m.id})">+ Registrar dia</button>`:""}<button onclick="concluirMissao(${m.id})" ${ok?"":"disabled"}>${ok?"🏁 Concluir":"🔒 Bloqueada"}</button>${Number(e.progresso||0)>0?`<button class="sec" onclick="resetarMissao(${m.id})">🔄 Começar do zero</button>`:""}</div>`}</div>`}).join("")}
+window.filtrarMissoes=(tipo,botao)=>{filtroMissoesAtual=tipo;document.querySelectorAll(".missoes-filtros button").forEach(b=>b.classList.remove("ativo"));botao.classList.add("ativo");renderMissoes()}
+window.registrarDiaMissao=async id=>{const m=MISSOES.find(x=>x.id===id),e=missaoEstado(id);if(!m||e.concluida)return;const progresso=Math.min(m.dias,Number(e.progresso||0)+1);if(!dadosUsuario.missoes)dadosUsuario.missoes={};dadosUsuario.missoes[id]={...e,progresso,ultimoRegistro:serverTimestamp()};await updateDoc(doc(db,"usuarios",usuario.uid),{[`missoes.${id}`]:dadosUsuario.missoes[id]});renderMissoes()}
+window.concluirMissao=async id=>{const m=MISSOES.find(x=>x.id===id),e=missaoEstado(id);if(!m||e.concluida)return;if(!missaoPodeConcluir(m))return alert("Essa missão ainda não está pronta para ser concluída.");if(m.tipo==="texto"){const texto=prompt("Escreva sua estratégia pessoal:");if(!texto||texto.trim().length<10)return alert("Escreva uma estratégia com pelo menos 10 caracteres.");e.texto=texto.trim()}if(!dadosUsuario.missoes)dadosUsuario.missoes={};dadosUsuario.missoes[id]={...e,concluida:true,concluidaEm:serverTimestamp()};dadosUsuario.xpMissoes=Number(dadosUsuario.xpMissoes||0)+m.recompensa;await updateDoc(doc(db,"usuarios",usuario.uid),{[`missoes.${id}`]:dadosUsuario.missoes[id],xpMissoes:dadosUsuario.xpMissoes});renderMissoes();alert("🎉 Missão concluída! +"+m.recompensa+" pontos.")}
+window.resetarMissao=async id=>{const m=MISSOES.find(x=>x.id===id),e=missaoEstado(id);if(!m)return;if(!confirm("Começar esta missão do zero? Todo o progresso dela será apagado."))return;const novo={concluida:false,inicio:null,progresso:0};if(!dadosUsuario.missoes)dadosUsuario.missoes={};dadosUsuario.missoes[id]=novo;if(e.concluida)dadosUsuario.xpMissoes=Math.max(0,Number(dadosUsuario.xpMissoes||0)-Number(m.recompensa||0));try{const atualizacao={[`missoes.${id}`]:novo};if(e.concluida)atualizacao.xpMissoes=dadosUsuario.xpMissoes;await updateDoc(doc(db,"usuarios",usuario.uid),atualizacao);renderMissoes();}catch(err){console.error(err);alert("Não foi possível resetar a missão.")}}
+function atualizarMissaoAutomaticas(){renderMissoes()}
+
+window.abrirPerfilPublico=j=>{const d=diasDoUsuario(j),p=patenteParaDias(d),idx=rankingCache.findIndex(x=>x.uid===j.uid);avatarElemento(document.getElementById("publicoAvatar"),j);document.getElementById("publicoNome").innerText=j.nome||"Usuário";document.getElementById("publicoVicio").innerText="Vício enfrentado: "+(j.vicio||"Não informado");document.getElementById("publicoPatente").innerText=`${p[2]} ${p[0]}`;document.getElementById("publicoRank").innerText=idx>=0?`🏆 Posição #${idx+1} no ranking`:"";document.getElementById("publicoPatenteBox").innerHTML=patenteHtml(d);document.getElementById("publicoStats").innerHTML=`<div class="stat"><b>${d}</b><span>DIAS ATUAIS</span></div><div class="stat"><b>${pontosParaDias(d).toLocaleString("pt-BR")}</b><span>PONTOS</span></div><div class="stat"><b>${d}</b><span>MAIOR SEQUÊNCIA</span></div><div class="stat"><b>${idx>=0?"#"+(idx+1):"—"}</b><span>CLASSIFICAÇÃO</span></div>`;const c=[];if(d>=1)c.push("🔥 Primeira chama");if(d>=7)c.push("🛡️ 7 dias");if(d>=30)c.push("🏆 30 dias");if(d>=60)c.push("⭐ 60 dias");if(d>=100)c.push("👑 100 dias");if(d>=150)c.push("🧭 Mestre");document.getElementById("publicoConquistas").innerHTML=c.length?c.map(x=>`<span class="conquista">${x}</span>`).join(""):'<span class="small-note">Nenhuma conquista desbloqueada ainda.</span>';document.getElementById("perfilPublicoModal").classList.add("ativo")}
+window.abrirMeuPerfilPublico=()=>abrirPerfilPublico({...dadosUsuario,uid:usuario.uid})
+window.fecharPerfilPublico=()=>document.getElementById("perfilPublicoModal").classList.remove("ativo")
+
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&document.activeElement.id==="mensagem")enviarMensagem()})
+document.getElementById("modalAjuste").addEventListener("click",e=>{if(e.target.id==="modalAjuste")fecharAjuste()})
+document.getElementById("perfilPublicoModal").addEventListener("click",e=>{if(e.target.id==="perfilPublicoModal")fecharPerfilPublico()})
+document.getElementById("modalPublicacao").addEventListener("click",e=>{if(e.target.id==="modalPublicacao")fecharPublicacao()})
+document.getElementById("modalContadorVisual").addEventListener("click",e=>{if(e.target.id==="modalContadorVisual")fecharContadorVisual()})
+window.sair=async()=>{clearInterval(intervalo);if(cancelarRanking)cancelarRanking();if(cancelarChat)cancelarChat();if(cancelarComunidade)cancelarComunidade();await signOut(auth)}
+
+onAuthStateChanged(auth,async user=>{if(!user){document.getElementById("app").style.display="none";document.getElementById("telaLogin").style.display="flex";usuario=null;dadosUsuario=null;if(cancelarRanking)cancelarRanking();if(cancelarChat)cancelarChat();if(cancelarComunidade)cancelarComunidade();return}usuario=user;try{await carregarUsuario()}catch(e){console.error(e);mostrarLogin("Erro ao carregar sua conta.")}})
+</script>
+</body>
+</html>
